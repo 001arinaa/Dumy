@@ -108,7 +108,8 @@ namespace DumyWPF.ViewModels
 
                 // Виводимо назву файлу бекапу як статусний текст
                 AppLogger.Info("Створено резервну копію бази даних");
-                StatusMessage = "✓ Резервну копію збережено: " + Path.GetFileName(dialog.FileName);
+                StatusMessage = "✓ Резервну копію збережено: " + Path.GetFileName(dialog.FileName)
+                    + ". Файл не зашифровано, зберігайте його в надійному місці.";
             }
 
             return Task.CompletedTask;
