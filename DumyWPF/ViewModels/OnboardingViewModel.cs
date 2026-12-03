@@ -1,12 +1,14 @@
+﻿using System;
 using System.Windows.Input;
 
 namespace DumyWPF.ViewModels
 {
     public class OnboardingViewModel : ViewModelBase
     {
+        private const int MaxUserNameLength = 40;
         private readonly MainViewModel _main;
         private string _userName = string.Empty;
-        private string _profile = AppProfiles.Daily;
+        private string _profile = string.Empty; // режим не обраний, доки користувач сам не клікне
 
         public string UserName
         {
@@ -43,7 +45,7 @@ namespace DumyWPF.ViewModels
 
         public OnboardingViewModel(MainViewModel mainViewModel)
         {
-            _main = mainViewModel;
+            _main = mainViewModel ?? throw new ArgumentNullException(nameof(mainViewModel));
 
             SelectDailyCommand = new RelayCommand(_ => SelectProfile(AppProfiles.Daily));
             SelectFocusCommand = new RelayCommand(_ => SelectProfile(AppProfiles.Focus));
@@ -51,7 +53,22 @@ namespace DumyWPF.ViewModels
 
             StartCommand = new RelayCommand(_ =>
             {
-                _main.UserName = UserName.Trim();
+                if (string.IsNullOrWhiteSpace(_profile))
+                {
+                    System.Windows.MessageBox.Show("Будь ласка, оберіть режим роботи, щоб продовжити.",
+                        "Dumy", System.Windows.MessageBoxButton.OK, System.Windows.MessageBoxImage.Information);
+                    return;
+                }
+
+                string trimmedName = (UserName ?? string.Empty).Trim();
+                if (trimmedName.Length > MaxUserNameLength)
+                {
+                    System.Windows.MessageBox.Show($"Ім'я не може перевищувати {MaxUserNameLength} символів.",
+                        "Dumy", System.Windows.MessageBoxButton.OK, System.Windows.MessageBoxImage.Warning);
+                    return;
+                }
+
+                _main.UserName = trimmedName;
                 _main.CurrentProfile = _profile;
                 _main.ShowHome();
             });
@@ -59,7 +76,7 @@ namespace DumyWPF.ViewModels
 
         private void SelectProfile(string profile)
         {
-            if (_profile == profile) return;
+            if (string.IsNullOrWhiteSpace(profile) || _profile == profile) return;
             _profile = profile;
             OnPropertyChanged(nameof(IsDailyMode));
             OnPropertyChanged(nameof(IsFocusMode));
