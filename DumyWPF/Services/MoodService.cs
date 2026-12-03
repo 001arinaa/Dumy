@@ -18,6 +18,9 @@ namespace DumyWPF.Services
                 Notes = notes
             });
             await db.SaveChangesAsync();
+
+            // Текст нотатки в лог не пишемо (особисті дані), лише стан та рівень
+            AppLogger.Info($"Збережено запис настрою: {emotionState} ({intensity}/10)");
         }
 
         /// <summary>Історія настрою: від найновіших до найстаріших.</summary>
@@ -40,6 +43,7 @@ namespace DumyWPF.Services
         {
             using var db = new AppDbContext();
             await db.MoodEntries.ExecuteDeleteAsync();
+            AppLogger.Warn("Історію настрою очищено");
         }
     }
 }

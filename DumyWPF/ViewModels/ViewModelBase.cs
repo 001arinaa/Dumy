@@ -1,6 +1,7 @@
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using System.Windows;
+using DumyWPF.Services;
 
 namespace DumyWPF.ViewModels
 {
@@ -24,6 +25,7 @@ namespace DumyWPF.ViewModels
             }
             catch (Exception ex)
             {
+                AppLogger.Error("Помилка під час виконання дії", ex);
                 MessageBox.Show("Сталася помилка:\n" + ex.Message, "Dumy",
                     MessageBoxButton.OK, MessageBoxImage.Warning);
             }
@@ -40,6 +42,7 @@ namespace DumyWPF.ViewModels
             }
             catch (Exception ex)
             {
+                AppLogger.Error("Помилка під час виконання дії", ex);
                 MessageBox.Show("Сталася помилка:\n" + ex.Message, "Dumy",
                     MessageBoxButton.OK, MessageBoxImage.Warning);
             }
