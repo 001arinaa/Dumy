@@ -2,6 +2,7 @@ using System;
 using System.Windows;
 using System.Windows.Threading;
 using DumyWPF.Data;
+using DumyWPF.Services;
 
 namespace DumyWPF
 {
@@ -13,6 +14,10 @@ namespace DumyWPF
         protected override void OnStartup(StartupEventArgs e)
         {
             DispatcherUnhandledException += OnDispatcherUnhandledException;
+            AppDomain.CurrentDomain.UnhandledException += OnDomainUnhandledException;
+            TaskScheduler.UnobservedTaskException += OnUnobservedTaskException;
+
+            AppLogger.Info("Застосунок запущено");
 
             try
             {
@@ -21,6 +26,7 @@ namespace DumyWPF
             }
             catch (Exception ex)
             {
+                AppLogger.Error("Не вдалося ініціалізувати базу даних", ex);
                 MessageBox.Show("Не вдалося ініціалізувати базу даних:\n" + ex.Message,
                     "Dumy", MessageBoxButton.OK, MessageBoxImage.Error);
             }
@@ -28,8 +34,26 @@ namespace DumyWPF
             base.OnStartup(e);
         }
 
+        protected override void OnExit(ExitEventArgs e)
+        {
+            AppLogger.Info("Застосунок закрито");
+            base.OnExit(e);
+        }
+
+        private static void OnDomainUnhandledException(object sender, UnhandledExceptionEventArgs e)
+        {
+            AppLogger.Error("Критичний необроблений виняток", e.ExceptionObject as Exception);
+        }
+
+        private static void OnUnobservedTaskException(object? sender, UnobservedTaskExceptionEventArgs e)
+        {
+            AppLogger.Error("Необроблений виняток у фоновому завданні", e.Exception);
+            e.SetObserved();
+        }
+
         private void OnDispatcherUnhandledException(object sender, DispatcherUnhandledExceptionEventArgs e)
         {
+            AppLogger.Error("Необроблений виняток в інтерфейсі", e.Exception);
             MessageBox.Show(
                 "Сталася непередбачена помилка в інтерфейсі:\n" + e.Exception.Message,
                 "Dumy",

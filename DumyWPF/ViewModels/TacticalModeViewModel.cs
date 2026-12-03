@@ -61,6 +61,7 @@ namespace DumyWPF.ViewModels
         private async Task SosAsync()
         {
             await _moodService.SaveMoodAsync(MoodStates.Sos, StressValue, "Швидке SOS-заземлення");
+            AppLogger.Info("Запущено SOS-заземлення");
             StatusMessage = "✓ SOS зафіксовано в історії";
 
             // Окреме вікно з анімацією дихання

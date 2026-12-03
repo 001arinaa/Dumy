@@ -57,6 +57,7 @@ namespace DumyWPF.ViewModels
             SaveSettingsCommand = new RelayCommand(_ =>
             {
                 Main.CurrentProfile = _profile;
+                AppLogger.Info("Змінено профіль: " + _profile);
                 StatusMessage = "Налаштування успішно збережено.";
                 Main.ShowHome();
             });
@@ -87,6 +88,7 @@ namespace DumyWPF.ViewModels
             await _habitService.ClearAllAsync();
 
             // 3. Виводимо статусний текст замість додаткового вікна
+            AppLogger.Warn("Користувач очистив історію та звички");
             StatusMessage = "✓ Історію успішно очищено.";
         }
 
@@ -105,6 +107,7 @@ namespace DumyWPF.ViewModels
                 File.Copy(AppDbContext.DbPath, dialog.FileName, true);
 
                 // Виводимо назву файлу бекапу як статусний текст
+                AppLogger.Info("Створено резервну копію бази даних");
                 StatusMessage = "✓ Резервну копію збережено: " + Path.GetFileName(dialog.FileName);
             }
 
