@@ -1,4 +1,4 @@
-﻿<UserControl x:Class="DumyWPF.Views.FocusModeView"
+<UserControl x:Class="DumyWPF.Views.FocusModeView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              FontFamily="Segoe UI"
@@ -58,7 +58,7 @@
                     <TextBlock Text="Режим роботи:" VerticalAlignment="Center" Foreground="#C4C0B8" FontSize="12" Margin="0,0,8,0"/>
                     <Border Background="#FBF9F5" CornerRadius="12" Padding="12,6" Margin="0,0,10,0" BorderBrush="#EAE6DF" BorderThickness="1">
                         <StackPanel Orientation="Horizontal">
-                            <TextBlock Text="• Відновлення та фокус" FontSize="12" FontWeight="SemiBold" Foreground="#25190E"/>
+                            <TextBlock Text="• Фокус та Вигорання" FontSize="12" FontWeight="SemiBold" Foreground="#25190E"/>
                             <TextBlock Text=" " FontSize="10" Foreground="#C4C0B8" Margin="4,0,0,0"/>
                         </StackPanel>
                     </Border>
@@ -108,7 +108,7 @@
                             </Border>
                             <TextBlock Text="«Фокус – це не просто концентрація зусиль, це вміння вчасно давати собі простір для видиху.»" 
                                        FontSize="15" FontWeight="Bold" Foreground="#25190E" TextWrapping="Wrap" Margin="0,0,0,4"/>
-                            <TextBlock Text="Dumy щоденне нагадування для запобігання емоційному виснаженню." FontSize="11" Foreground="#332418"/>
+                            <TextBlock Text="Dumy щоденне нагадування для запобігання емоційному виснаженню" FontSize="11" Foreground="#332418"/>
                         </StackPanel>
                         <TextBlock Text="💡" FontFamily="Segoe UI Emoji" FontSize="16" HorizontalAlignment="Right" VerticalAlignment="Top"/>
                     </Grid>
@@ -146,7 +146,7 @@
                                     <TextBlock Text="10 (Виснажений)" FontSize="10" Foreground="#C4C0B8" HorizontalAlignment="Right"/>
                                 </Grid>
 
-                                <!-- СТАТУСНЕ ПОВІДОМЛЕННЯ (тепер під слайдером втоми) -->
+                                <!-- СТАТУСНЕ ПОВІДОМЛЕННЯ -->
                                 <TextBlock Text="{Binding StatusMessage}" 
                                            FontSize="11" 
                                            FontWeight="Bold" 
@@ -201,7 +201,6 @@
                                         </DataTemplate>
                                     </ItemsControl.ItemTemplate>
                                 </ItemsControl>
-                                <!-- Звідси статус прибрано -->
                             </StackPanel>
                         </Border>
                     </StackPanel>

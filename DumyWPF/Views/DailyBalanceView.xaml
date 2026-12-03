@@ -1,4 +1,4 @@
-﻿<UserControl x:Class="DumyWPF.Views.DailyBalanceView"
+<UserControl x:Class="DumyWPF.Views.DailyBalanceView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              FontFamily="Segoe UI"
@@ -106,7 +106,7 @@
                             <Border Background="#DAB6C8" CornerRadius="6" Padding="8,3" HorizontalAlignment="Left" Margin="0,0,0,8">
                                 <TextBlock Text="ДУМКА ДНЯ" FontSize="9" FontWeight="Bold" Foreground="White"/>
                             </Border>
-                            <TextBlock Text="«Ваша сила – у вашому спокої. Кожен видих звільняє місце для нового балансу.»" 
+                            <TextBlock Text="«Твоя сила – у твоєму спокої. Кожен видих звільняє місце для нового балансу»" 
                                        FontSize="15" FontWeight="Bold" Foreground="#25190E" TextWrapping="Wrap" Margin="0,0,0,4"/>
                             <TextBlock Text="Dumy щоденне нагадування для збереження гармонії." FontSize="11" Foreground="#332418"/>
                         </StackPanel>
@@ -249,7 +249,7 @@
                         <Button Content="ЗБЕРЕГТИ ТА ОТРИМАТИ РЕКОМЕНДАЦІЮ" 
                                 Command="{Binding SaveMoodCommand}"
                                 Height="44" Background="#DAB6C8" Foreground="#25190E" FontWeight="Bold" FontSize="12"
-                                BorderThickness="0" Margin="0,0,0,15" Cursor="Hand">
+                                BorderThickness="0" Margin="0,0,0,15" Cursor="Hand" Click="Button_Click">
                             <Button.Resources>
                                 <Style TargetType="Border">
                                     <Setter Property="CornerRadius" Value="12"/>

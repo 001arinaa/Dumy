@@ -1,3 +1,5 @@
+using System;
+using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Windows;
 using System.Windows.Input;
@@ -23,8 +25,19 @@ namespace DumyWPF.ViewModels
 
         public PracticeItemViewModel(Practice practice)
         {
-            _practice = practice;
-            PlayCommand = new RelayCommand(_ => PracticeLauncher.Open(_practice));
+            _practice = practice ?? throw new ArgumentNullException(nameof(practice));
+            PlayCommand = new RelayCommand(_ =>
+            {
+                try
+                {
+                    PracticeLauncher.Open(_practice);
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Не вдалося відкрити практику:\n" + ex.Message,
+                        "Dumy", MessageBoxButton.OK, MessageBoxImage.Warning);
+                }
+            });
         }
     }
 
@@ -56,7 +69,8 @@ namespace DumyWPF.ViewModels
             get => _selectedProfile;
             set
             {
-                if (_selectedProfile == value || value == null) return;
+                if (string.IsNullOrWhiteSpace(value) || _selectedProfile == value) return;
+                if (!ProfileFilters.Contains(value)) return;
                 _selectedProfile = value;
                 OnPropertyChanged();
                 _ = RunSafeAsync(LoadAsync);
@@ -68,7 +82,8 @@ namespace DumyWPF.ViewModels
             get => _selectedState;
             set
             {
-                if (_selectedState == value || value == null) return;
+                if (string.IsNullOrWhiteSpace(value) || _selectedState == value) return;
+                if (!StateFilters.Contains(value)) return;
                 _selectedState = value;
                 OnPropertyChanged();
                 _ = RunSafeAsync(LoadAsync);
@@ -94,26 +109,32 @@ namespace DumyWPF.ViewModels
 
         private async Task LoadAsync()
         {
-            bool byProfile = _selectedProfile != AllProfiles;
-            bool byState = _selectedState != AllStates;
+            string profile = ProfileFilters.Contains(_selectedProfile) ? _selectedProfile : AllProfiles;
+            string state = StateFilters.Contains(_selectedState) ? _selectedState : AllStates;
+
+            bool byProfile = profile != AllProfiles;
+            bool byState = state != AllStates;
 
             List<Practice> list;
             if (byProfile && byState)
-                list = await _practiceService.GetByProfileAndStateAsync(_selectedProfile, _selectedState);
+                list = await _practiceService.GetByProfileAndStateAsync(profile, state);
             else if (byProfile)
-                list = await _practiceService.GetByProfileTagAsync(_selectedProfile);
+                list = await _practiceService.GetByProfileTagAsync(profile);
             else if (byState)
-                list = await _practiceService.GetByTargetStateAsync(_selectedState);
+                list = await _practiceService.GetByTargetStateAsync(state);
             else
                 list = await _practiceService.GetAllAsync();
 
             Practices.Clear();
             foreach (var practice in list)
             {
-                Practices.Add(new PracticeItemViewModel(practice));
+                if (practice != null)
+                {
+                    Practices.Add(new PracticeItemViewModel(practice));
+                }
             }
 
-            CountText = "Знайдено практик: " + list.Count;
+            CountText = "Знайдено практик: " + Practices.Count;
             OnPropertyChanged(nameof(EmptyVisibility));
         }
     }

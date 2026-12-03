@@ -13,9 +13,27 @@ namespace DumyWPF.ViewModels
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
         }
 
+        /// <summary>Виконує синхронну дію й показує зрозуміле повідомлення замість падіння застосунку.</summary>
+        protected static void RunSafe(Action action)
+        {
+            ArgumentNullException.ThrowIfNull(action);
+
+            try
+            {
+                action();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Сталася помилка:\n" + ex.Message, "Dumy",
+                    MessageBoxButton.OK, MessageBoxImage.Warning);
+            }
+        }
+
         /// <summary>Виконує асинхронну дію й показує зрозуміле повідомлення замість падіння застосунку.</summary>
         protected static async Task RunSafeAsync(Func<Task> action)
         {
+            ArgumentNullException.ThrowIfNull(action);
+
             try
             {
                 await action();

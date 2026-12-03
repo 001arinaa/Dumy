@@ -75,7 +75,7 @@ namespace DumyWPF.ViewModels
 
         private async Task ClearHistoryAsync()
         {
-            // 1. Питаємо підтвердження через діалогове вікно (як ти й хотіла)
+            // 1. Питаємо підтвердження через діалогове вікно
             var answer = MessageBox.Show(
                 "Видалити всю локальну історію настрою та відмітки звичок? Цю дію не можна скасувати.",
                 "Очистити історію", MessageBoxButton.YesNo, MessageBoxImage.Warning);
@@ -86,8 +86,8 @@ namespace DumyWPF.ViewModels
             await _moodService.ClearHistoryAsync();
             await _habitService.ClearAllAsync();
 
-            // 3. Замість другого вікна «Ок» виводимо статусний текст знизу
-            StatusMessage = "Локальну історію успішно очищено.";
+            // 3. Виводимо статусний текст замість додаткового вікна
+            StatusMessage = "✓ Історію успішно очищено.";
         }
 
         private Task BackupAsync()
@@ -103,7 +103,9 @@ namespace DumyWPF.ViewModels
             {
                 SqliteConnection.ClearAllPools(); // відпускаємо файл бази перед копіюванням
                 File.Copy(AppDbContext.DbPath, dialog.FileName, true);
-                StatusMessage = "Резервну копію успішно створено.";
+
+                // Виводимо назву файлу бекапу як статусний текст
+                StatusMessage = "✓ Резервну копію збережено: " + Path.GetFileName(dialog.FileName);
             }
 
             return Task.CompletedTask;
