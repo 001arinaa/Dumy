@@ -1,4 +1,4 @@
-﻿<UserControl x:Class="DumyWPF.Views.SettingsView"
+<UserControl x:Class="DumyWPF.Views.SettingsView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              FontFamily="Segoe UI"
@@ -188,7 +188,7 @@
                                     </Style>
                                 </Button.Resources>
                                 <StackPanel Orientation="Horizontal">
-                                    <TextBlock Text="📥 " FontFamily="Segoe UIEmoji" FontSize="11"/>
+                                    <TextBlock Text="📥 " FontFamily="Segoe UI Emoji" FontSize="11"/>
                                     <TextBlock Text="Резервне копіювання" FontSize="11" FontWeight="Bold" Foreground="#25190E"/>
                                 </StackPanel>
                             </Button>
@@ -196,12 +196,23 @@
                     </StackPanel>
                 </Border>
 
-                <!-- ДРІБНИЙ СТАТУС-ТЕКСТ ВНИЗУ (Замість спливаючого вікна MessageBox) -->
+                <!-- ДРІБНИЙ СТАТУС-ТЕКСТ ВНИЗУ (Автоматично ховається, якщо текст пустий) -->
                 <TextBlock Text="{Binding StatusMessage}" 
                            FontSize="11" 
                            Foreground="#7A6E65" 
                            HorizontalAlignment="Left" 
-                           Margin="4,0,0,16"/>
+                           Margin="4,0,0,16">
+                    <TextBlock.Style>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="Visibility" Value="Visible"/>
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding StatusMessage}" Value="">
+                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </TextBlock.Style>
+                </TextBlock>
 
                 <!-- НИЖНІ КНОПКИ ДІЙ -->
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,0,0,10">

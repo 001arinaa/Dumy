@@ -1,4 +1,4 @@
-<UserControl x:Class="DumyWPF.Views.PracticesLibraryView"
+﻿<UserControl x:Class="DumyWPF.Views.PracticesLibraryView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              FontFamily="Segoe UI"
@@ -30,7 +30,7 @@
         <ScrollViewer VerticalScrollBarVisibility="Auto">
             <StackPanel Margin="35,20">
                 <TextBlock Text="БІБЛІОТЕКА ПРАКТИК" FontWeight="Bold" FontSize="20" Foreground="#25190E" Margin="0,0,0,2"/>
-                <TextBlock Text="Оберіть профіль і стан, щоб відфільтрувати практики" FontSize="12" Foreground="#C4C0B8" Margin="0,0,0,16"/>
+                <TextBlock Text="Оберіть профіль і стан, щоб відфільтрувати практики." FontSize="12" Foreground="#C4C0B8" Margin="0,0,0,16"/>
 
                 <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
                     <TextBlock Text="Профіль:" VerticalAlignment="Center" FontSize="12" Foreground="#25190E" Margin="0,0,8,0"/>
@@ -75,7 +75,7 @@
                 </ItemsControl>
 
                 <TextBlock Text="← Повернутися на головну" FontSize="11" FontWeight="Bold" Foreground="#25190E"
-                           Cursor="Hand" Margin="0,10,0,0">
+                           Cursor="Hand" Margin="0,10,0,0" HorizontalAlignment="Right">
                     <TextBlock.InputBindings>
                         <MouseBinding Gesture="LeftClick" Command="{Binding NavigateHomeCommand}"/>
                     </TextBlock.InputBindings>

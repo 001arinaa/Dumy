@@ -1,4 +1,4 @@
-﻿<UserControl x:Class="DumyWPF.Views.DailyBalanceView"
+<UserControl x:Class="DumyWPF.Views.DailyBalanceView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              FontFamily="Segoe UI"
@@ -223,11 +223,30 @@
                                     <TextBlock Text="{Binding IntensityText}" FontSize="11" FontWeight="Bold" Foreground="#25190E" HorizontalAlignment="Right" VerticalAlignment="Center"/>
                                 </Grid>
 
-                                <Slider Minimum="1" Maximum="10" Value="{Binding Intensity, Mode=TwoWay}" IsSnapToTickEnabled="True" TickFrequency="1" Margin="0,0,0,5"/>
+                                <Slider Minimum="1" Maximum="10" Value="{Binding Intensity, Mode=TwoWay}" IsSnapToTickEnabled="True" TickFrequency="1" Margin="0,0,0,10"/>
+
+                                <!-- СТАТУСНЕ ПОВІДОМЛЕННЯ (теперь біля смайликів / слайдера) -->
+                                <TextBlock Text="{Binding StatusMessage}" 
+                                           FontSize="11" 
+                                           FontWeight="Bold" 
+                                           Foreground="#25190E" 
+                                           HorizontalAlignment="Left" 
+                                           Margin="2,0,0,0">
+                                    <TextBlock.Style>
+                                        <Style TargetType="TextBlock">
+                                            <Setter Property="Visibility" Value="Visible"/>
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding StatusMessage}" Value="">
+                                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </TextBlock.Style>
+                                </TextBlock>
                             </StackPanel>
                         </Border>
 
-                        <Button Content="ЗБЕРЕГТИ ТА ОТРИМАТИ РЕКОМЕНДАЦІЮ " 
+                        <Button Content="ЗБЕРЕГТИ ТА ОТРИМАТИ РЕКОМЕНДАЦІЮ" 
                                 Command="{Binding SaveMoodCommand}"
                                 Height="44" Background="#DAB6C8" Foreground="#25190E" FontWeight="Bold" FontSize="12"
                                 BorderThickness="0" Margin="0,0,0,15" Cursor="Hand" Click="Button_Click">
@@ -265,7 +284,7 @@
                                 <StackPanel Orientation="Horizontal">
                                     <TextBlock Text="📊 " FontFamily="Segoe UI Emoji" FontSize="11"/>
                                     <TextBlock Text="{Binding WeekEntriesText}" FontSize="10" Foreground="#C4C0B8"/>
-                                    <TextBlock Text="{Binding StatusMessage}" FontSize="10" FontWeight="Bold" Foreground="#25190E" Margin="12,0,0,0"/>
+                                    <!-- Звідси статус прибрано -->
                                 </StackPanel>
                             </StackPanel>
                         </Border>
@@ -298,7 +317,7 @@
                                     </StackPanel>
                                 </StackPanel>
 
-                                <Button Content="Розпочати  ➔" Command="{Binding StartRecommendedCommand}" Width="110" Height="32" HorizontalAlignment="Right" 
+                                <Button Content="Розпочати" Command="{Binding StartRecommendedCommand}" Width="110" Height="32" HorizontalAlignment="Right" 
                                         Background="#DAB6C8" Foreground="#25190E" FontWeight="Bold" FontSize="11" BorderThickness="0" Cursor="Hand">
                                     <Button.Resources>
                                         <Style TargetType="Border">
