@@ -59,6 +59,7 @@ namespace DumyWPF
                 "Dumy",
                 MessageBoxButton.OK,
                 MessageBoxImage.Warning);
+         
 
             e.Handled = true;
         }
