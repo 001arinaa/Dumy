@@ -53,18 +53,47 @@
 
 ### Структура репозиторію
 - `DumyWPF.slnx` — файл рішення
-- `DumyWPF/` — WPF-проєкт
-  - `Data/` — DbContext, робота з SQLite
-  - `Models/` — UserProfile, MoodEntry, Practice, HabitLog
-  - `Services/` — бізнес-логіка
-  - `ViewModels/` — шар MVVM
+- `DumyWPF/` — WPF-проєкт (net8.0-windows)
+  - `Data/` — DbContext, створення таблиць, робота з SQLite
+  - `Models/` — MoodEntry, Practice, HabitLog
+  - `Services/` — бізнес-логіка (MoodService, HabitService, PracticeService) і журнал AppLogger
+  - `ViewModels/` — шар MVVM, безпечне виконання дій (RunSafe)
   - `Views/` — XAML-екрани
-- `Документи/` — документація етапів 1–4
+- `DumyWPF.Tests/` — автотести xUnit (122 тести)
+- `.github/workflows/ci.yml` — автоматична збірка й тести на кожен Pull Request
+- `Документи/` — уся документація етапів 1–10 (вимоги, архітектура, макети, звіти про тестування, CI і безпеку)
+
+---
+
+### Архітектура
+Шаровий підхід із патерном MVVM: **Views** (екрани XAML) → **ViewModels** (логіка екранів) → **Services** (бізнес-логіка) → **Data** (EF Core + SQLite). Екран не звертається до бази напряму.
+
+**База даних** — SQLite через Entity Framework Core, три таблиці: практики, записи настрою, звички. Файл `dumy.db` створюється автоматично при першому запуску в профілі користувача: `%LocalAppData%\Dumy\dumy.db` (поза репозиторієм). Разом із таблицями завантажується 18 практик; повторний запуск нічого не дублює.
 
 ---
 
 ### Як запустити
-1. Встановити Visual Studio з «.NET desktop development» та .NET 10 SDK
-2. Клонувати репозиторій
-3. Відкрити `DumyWPF.slnx`
-4. Натиснути F5
+Потрібна Windows (WPF) і Visual Studio з навантаженням «.NET desktop development» та **.NET 8 SDK**.
+
+1. Клонувати репозиторій
+2. Відкрити `DumyWPF.slnx` (потрібна свіжа Visual Studio; якщо рішення не відкривається — відкрити `DumyWPF/DumyWPF.csproj`)
+3. Натиснути F5
+
+Те саме з командного рядка:
+```
+dotnet run --project DumyWPF/DumyWPF.csproj
+```
+
+### Як запустити тести
+У Visual Studio: меню «Тест» → «Запустити всі тести», або:
+```
+dotnet test DumyWPF.Tests/DumyWPF.Tests.csproj
+```
+Кожен тест працює з власною тимчасовою базою і не чіпає справжній `dumy.db`. Ті самі тести GitHub Actions запускає автоматично на кожен Pull Request у `main`.
+
+---
+
+### Журнал і безпека
+- Журнал: окремий файл на кожен день у `%LocalAppData%\Dumy\logs`. Особисті дані (нотатки, емоційний стан) у журнал не пишуться.
+- Секретів і паролів у репозиторії немає; `.gitignore` закриває файли баз даних, ключі й `.env`. Звіт про перевірку: `Документи/Dumy_Етап9_Безпека.md`.
+- Резервна копія з налаштувань не шифрується, її варто зберігати в надійному місці.
